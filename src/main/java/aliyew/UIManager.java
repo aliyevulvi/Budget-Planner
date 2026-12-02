@@ -972,6 +972,9 @@ public class UIManager {
 					new Synchronization("UPDATE_RECORD", record, null);
 					recordIncome.setText(record.getRecordIncome() + "");
 					recordsPanelConfig(recordsPanel);
+					rightPanelConfigurationMethod(rightPanel);
+					reviewPanelConfig();
+					((CardLayout)(rightPanel.getLayout())).show(rightPanel, REVIEW_PANEL);
 				} else {
 					recordIncome.setText(record.getRecordIncome() + "");
 				}
@@ -988,6 +991,9 @@ public class UIManager {
 					new Synchronization("UPDATE_RECORD", record, null);
 					recordSaving.setText(record.getRecordSaving() + "");
 					recordsPanelConfig(recordsPanel);
+					rightPanelConfigurationMethod(rightPanel);
+					reviewPanelConfig();
+					((CardLayout)(rightPanel.getLayout())).show(rightPanel, REVIEW_PANEL);
 				} else {
 					recordSaving.setText(record.getRecordSaving() + "");
 				}
@@ -1567,7 +1573,7 @@ public class UIManager {
 			resultPanel.add(new JLabel("Total Expense", SwingConstants.LEFT));
 			resultPanel.add(new JLabel(recordReport.getTotalExpense() + "", SwingConstants.RIGHT));
 			resultPanel.add(new JLabel("Total Balance", SwingConstants.LEFT));
-			resultPanel.add(new JLabel((record.getRecordIncome() - recordReport.getTotalExpense()) + "", SwingConstants.RIGHT));
+			resultPanel.add(new JLabel((record.getRecordIncome() + record.getRecordSaving() - recordReport.getTotalExpense()) + "", SwingConstants.RIGHT));
 			resultPanel.add(new JLabel("First Expense", SwingConstants.LEFT));
 			resultPanel.add(new JLabel(recordReport.getFirstExpense().getExpenseDate() + "", SwingConstants.RIGHT));
 			resultPanel.add(new JLabel("Last Expense", SwingConstants.LEFT));

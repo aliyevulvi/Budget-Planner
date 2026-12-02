@@ -1,19 +1,28 @@
 package aliyew;
 
-import org.apache.poi.ss.usermodel.*;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import org.apache.poi.xssf.usermodel.XSSFColor;
-import org.apache.poi.ss.util.CellRangeAddress;
-
+import java.awt.Color;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.awt.Color;
-import java.time.format.DateTimeFormatter;
-import java.time.ZoneId;
+
+import org.apache.poi.ss.usermodel.BorderStyle;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.FillPatternType;
+import org.apache.poi.ss.usermodel.Font;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.util.CellRangeAddress;
+import org.apache.poi.xssf.usermodel.XSSFColor;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class XlsxManager {
 	public static void createXlsx(Record record, ArrayList<Expense> allExpenses, HashMap<String, Double> categorizedMap) {
@@ -210,7 +219,7 @@ public class XlsxManager {
 			
 			Cell remBalance = sheet.getRow(counter).createCell(5);
 			remBalance.setCellStyle(remStyle);
-			remBalance.setCellValue((record.getRecordIncome() - (new Report(record, allExpenses, categorizedMap)).getTotalExpense()));
+			remBalance.setCellValue((record.getRecordIncome() + record.getRecordSaving() - (new Report(record, allExpenses, categorizedMap)).getTotalExpense()));
 
 			for (int i = 0; i < 20; i++) {
 				sheet.autoSizeColumn(i);

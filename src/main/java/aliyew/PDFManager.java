@@ -1,10 +1,11 @@
 package aliyew;
 
 import java.awt.Color;
+import java.io.File;
 import java.io.FileOutputStream;
-import java.util.Map;
-import java.time.format.DateTimeFormatter;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.Map;
 
 import org.openpdf.text.Document;
 import org.openpdf.text.Element;
@@ -16,10 +17,6 @@ import org.openpdf.text.Phrase;
 import org.openpdf.text.pdf.PdfPCell;
 import org.openpdf.text.pdf.PdfPTable;
 import org.openpdf.text.pdf.PdfWriter;
-
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
 
 public class PDFManager {
 
@@ -194,7 +191,7 @@ public class PDFManager {
 			addCell2Table(resultTable, "Total Expenses", false, true);
 			addCell2Table(resultTable, report.getTotalExpense() + "", false, false);
 			addCell2Table(resultTable, "Balance", false, true);
-			addCell2Table(resultTable, (Math.round((report.getRecord().getRecordIncome() - report.getTotalExpense()) * 100.0) / 100.0) + "", false, false);
+			addCell2Table(resultTable, (Math.round((report.getRecord().getRecordIncome() + report.getRecord().getRecordSaving() - report.getTotalExpense()) * 100.0) / 100.0) + "", false, false);
 			addCell2Table(resultTable, "Highest Expense", false, true);
 			addCell2Table(resultTable, report.getHighestExpense() == null ? "0" : report.getHighestExpense().getExpenseAmt() + "", false, false);
 			addCell2Table(resultTable, "Smallest Expense", false, true);
