@@ -1014,7 +1014,7 @@ public class UIManager {
 			}
 
 
-			PT selPt = allPTs.get(ptCb.getSelectedIndex());
+			PT selPt = allPTs.get(ptCb.getSelectedIndex()-1);
 			Expense expenseTemp = new Expense(record.getRecordPeriod(), selPt.getPTCat(), selPt.getPTAmt());
 			expenseTemp.setExpenseRecordId(record.getRecordId());
 			JsonManager.createExpense(expenseTemp);
@@ -1023,6 +1023,7 @@ public class UIManager {
 			rightPanelConfigurationMethod(rightPanel);
 			reviewPanelConfig();
 			((CardLayout)(rightPanel.getLayout())).show(rightPanel, REVIEW_PANEL);
+			JOptionPane.showMessageDialog(null, "Payment Template Added");
 
 
 		});
@@ -1211,7 +1212,7 @@ public class UIManager {
 				Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
 
 				if (row == table.getRowCount() - 1) {
-					c.setBackground(Color.WHITE);
+					c.setBackground(prevButtonColor);
 				} else if (row % 2 == 0) {
 					c.setBackground(new Color(152, 202, 255));
 				} else {
