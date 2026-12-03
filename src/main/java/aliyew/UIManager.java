@@ -16,6 +16,7 @@ import java.awt.event.FocusEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
+import java.text.DecimalFormat;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.ZoneId;
@@ -1573,7 +1574,10 @@ public class UIManager {
 			resultPanel.add(new JLabel("Total Expense", SwingConstants.LEFT));
 			resultPanel.add(new JLabel(recordReport.getTotalExpense() + "", SwingConstants.RIGHT));
 			resultPanel.add(new JLabel("Total Balance", SwingConstants.LEFT));
-			resultPanel.add(new JLabel((record.getRecordIncome() + record.getRecordSaving() - recordReport.getTotalExpense()) + "", SwingConstants.RIGHT));
+			DecimalFormat df = new DecimalFormat("0.##");
+			double netBalance = record.getRecordIncome() + record.getRecordSaving() - recordReport.getTotalExpense();
+			resultPanel.add(new JLabel(df.format(netBalance), SwingConstants.RIGHT));
+
 			resultPanel.add(new JLabel("First Expense", SwingConstants.LEFT));
 			resultPanel.add(new JLabel(recordReport.getFirstExpense().getExpenseDate() + "", SwingConstants.RIGHT));
 			resultPanel.add(new JLabel("Last Expense", SwingConstants.LEFT));
